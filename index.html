@@ -6,7 +6,7 @@
 <title>Citizens Health — Ortho &amp; Rehab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,82 +18,96 @@
     --or:  #7A5C1E; --or-l: #F5F0E6;
   }
 
-  html, body { width:100%; height:100%; background:#000; overflow:hidden; font-family:'DM Sans',sans-serif; }
+  html, body { width:100%; height:100%; background:#000; overflow:hidden; font-family:'Inter',Arial,sans-serif; }
   #slideshow { width:100vw; height:100vh; position:relative; }
   .slide { position:absolute; inset:0; width:100%; height:100%; display:flex; opacity:0; transition:opacity 0.8s ease; pointer-events:none; }
   .slide.active { opacity:1; pointer-events:auto; }
   .dot-bg { position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(circle, rgba(255,255,255,0.15) 1.5px, transparent 1.5px); background-size:28px 28px; }
-  #progress-bar { position:fixed; bottom:0; left:0; height:4px; background:rgba(255,255,255,0.45); z-index:100; transition:width linear; }
+  #progress-bar { position:fixed; bottom:0; left:0; height:5px; background:#64c2dc; z-index:100; transition:width linear; }
 
   /* Shared type */
   .slide-tag { display:inline-block; padding:6px 16px; border-radius:30px; font-size:clamp(12px,1.1vw,16px); font-weight:600; letter-spacing:1.8px; text-transform:uppercase; margin-bottom:20px; }
-  .slide-headline { font-family:'DM Serif Display',serif; font-size:clamp(28px,4.2vw,64px); line-height:1.15; letter-spacing:-0.5px; margin-bottom:18px; }
+  .slide-headline { font-family:'Oswald',Arial,sans-serif; font-size:clamp(28px,4.2vw,64px); line-height:1.15; letter-spacing:-0.5px; margin-bottom:18px; }
   .slide-body { font-size:clamp(16px,1.9vw,28px); line-height:1.55; font-weight:300; }
   .slide-body strong { font-weight:600; }
   .dept-name { display:flex; align-items:center; gap:10px; margin-top:28px; font-size:clamp(11px,1vw,15px); font-weight:600; letter-spacing:2px; text-transform:uppercase; opacity:0.6; }
   .dept-name::before { content:''; display:block; width:32px; height:2px; border-radius:2px; background:currentColor; opacity:0.5; }
 
-  /* STAT */
-  .layout-stat { flex-direction:row; }
-  .layout-stat .stat-panel { width:38%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6%; position:relative; }
-  .layout-stat .stat-num { font-family:'DM Serif Display',serif; font-size:clamp(56px,9vw,120px); line-height:1; letter-spacing:-3px; color:#fff; }
-  .layout-stat .stat-unit { font-size:clamp(14px,1.6vw,22px); font-weight:500; letter-spacing:2px; text-transform:uppercase; opacity:0.75; margin-top:8px; color:#fff; text-align:center; }
-  .layout-stat .text-panel { flex:1; display:flex; flex-direction:column; justify-content:center; padding:6% 7% 6% 5%; background:#fff; color:#1A1A1A; }
-  .layout-stat .text-panel .slide-body { color:#3D4452; }
+  /* ===== BRAND LOOK: three slide types ===== */
+  :root { --u: calc(100vw / 960); --blue:#075da6; --sky:#64c2dc; --ink:#1a1a1a; --tint:#eef6fb; --pale:#e4f1fa; }
+  .layout-stat, .layout-hero, .layout-tip, .layout-split { flex-direction:column; font-family:'Inter',Arial,sans-serif; overflow:hidden; }
+  .pill { align-self:flex-start; background:var(--pale); color:var(--blue); font-weight:600; font-size:calc(var(--u)*14); letter-spacing:.14em; text-transform:uppercase; padding:calc(var(--u)*7) calc(var(--u)*14); border-radius:999px; }
+  .logo { font-family:'Oswald',Arial,sans-serif; font-weight:500; letter-spacing:.12em; text-transform:uppercase; font-size:calc(var(--u)*20); display:flex; align-items:center; }
+  .logo-light { color:#fff; } .logo-dark { color:var(--blue); }
+  .logo img { height:calc(var(--u)*40); display:block; }
+  .foot-name { font-family:'Oswald',Arial,sans-serif; font-weight:500; font-size:calc(var(--u)*22); letter-spacing:.14em; text-transform:uppercase; }
+  .a-body b, .b-body b, .c-body b { font-weight:600; }
 
-  /* HERO */
-  .layout-hero { align-items:stretch; }
-  .layout-hero .hero-inner { flex:1; display:flex; flex-direction:column; justify-content:center; padding:9% 11%; position:relative; color:#fff; }
-  .layout-hero .slide-body { color:rgba(255,255,255,0.85); max-width:72%; }
-  .layout-hero .slide-headline { max-width:78%; }
-  .layout-hero .slide-tag { background:rgba(255,255,255,0.18); color:#fff; }
-  .layout-hero .dept-name { color:rgba(255,255,255,0.55); }
+  /* A: big number */
+  .layout-stat { background:#fff; }
+  .a-main { flex:1; display:flex; align-items:center; padding:0 calc(var(--u)*56); gap:calc(var(--u)*48); min-height:0; }
+  .a-stat { width:calc(var(--u)*360); flex-shrink:0; display:flex; flex-direction:column; align-items:center; }
+  .a-num { font-family:'Oswald',Arial,sans-serif; font-weight:600; line-height:1.1; color:var(--blue); white-space:nowrap; }
+  .a-unit { font-size:calc(var(--u)*18); letter-spacing:.1em; text-transform:uppercase; color:var(--ink); font-weight:600; text-align:center; }
+  .a-rule { width:calc(var(--u)*2); align-self:stretch; margin:calc(var(--u)*72) 0; background:var(--sky); }
+  .a-text { flex:1; display:flex; flex-direction:column; gap:calc(var(--u)*18); }
+  .a-head { font-family:'Oswald',Arial,sans-serif; font-weight:500; line-height:1.12; color:var(--ink); }
+  .a-body { line-height:1.45; color:var(--ink); }
+  .a-stripe { height:calc(var(--u)*6); background:var(--sky); flex-shrink:0; }
+  .a-foot { height:calc(var(--u)*62); background:var(--blue); display:flex; align-items:center; justify-content:space-between; padding:0 calc(var(--u)*40); flex-shrink:0; }
+  .a-foot .foot-name { color:#fff; }
 
-  /* TIP */
-  .layout-tip { flex-direction:row; }
-  .layout-tip .tip-bar { width:8px; flex-shrink:0; }
-  .layout-tip .tip-content { flex:1; display:flex; flex-direction:column; justify-content:center; padding:7% 9%; }
-  .layout-tip .slide-body { color:#3D4452; }
+  /* B: blue ground with large shape */
+  .layout-hero { background:var(--blue); position:relative; }
+  .b-art { position:absolute; }
+  .b-art svg { width:100%; height:100%; display:block; }
+  .b-text { position:absolute; left:calc(var(--u)*64); top:calc(var(--u)*56); width:calc(var(--u)*580); display:flex; flex-direction:column; gap:calc(var(--u)*20); }
+  .b-pill { align-self:flex-start; border:calc(var(--u)*2) solid var(--sky); color:#fff; font-weight:600; font-size:calc(var(--u)*14); letter-spacing:.14em; text-transform:uppercase; padding:calc(var(--u)*6) calc(var(--u)*14); border-radius:999px; }
+  .b-head { font-family:'Oswald',Arial,sans-serif; font-weight:500; line-height:1.1; color:#fff; }
+  .b-body { line-height:1.45; color:#fff; }
+  .b-foot { position:absolute; left:calc(var(--u)*64); right:calc(var(--u)*64); bottom:calc(var(--u)*36); display:flex; align-items:center; justify-content:space-between; }
+  .b-foot .foot-name { color:var(--sky); }
 
-  /* SPLIT */
-  .layout-split { flex-direction:row; }
-  .layout-split .split-left { width:46%; display:flex; flex-direction:column; justify-content:center; padding:7%; color:#fff; position:relative; }
-  .layout-split .split-right { flex:1; background:#fff; display:flex; flex-direction:column; justify-content:center; padding:7%; color:#1A1A1A; }
-  .layout-split .split-right .slide-body { color:#3D4452; }
+  /* C: type only */
+  .layout-tip, .layout-split { background:var(--tint); padding:calc(var(--u)*52) calc(var(--u)*64) calc(var(--u)*40); justify-content:space-between; }
+  .c-top { display:flex; align-items:center; gap:calc(var(--u)*16); }
+  .c-top i { width:calc(var(--u)*56); height:calc(var(--u)*5); background:var(--blue); display:block; }
+  .c-top .foot-name { color:var(--blue); font-size:calc(var(--u)*20); letter-spacing:.15em; }
+  .c-mid { display:flex; flex-direction:column; gap:calc(var(--u)*22); }
+  .c-head { font-family:'Oswald',Arial,sans-serif; font-weight:600; line-height:1.05; color:var(--blue); max-width:calc(var(--u)*820); }
+  .c-body { color:var(--ink); line-height:1.45; max-width:calc(var(--u)*760); }
+  .c-bot { display:flex; align-items:center; justify-content:space-between; }
+  .c-tag { font-size:calc(var(--u)*14); letter-spacing:.14em; text-transform:uppercase; color:var(--ink); font-weight:600; }
+
 
   /* SPOTLIGHT */
   .layout-spotlight .photo-panel { width:38%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6%; position:relative; color:#fff; }
-  .layout-spotlight .staff-photo { width:clamp(100px,13vw,180px); height:clamp(100px,13vw,180px); border-radius:50%; object-fit:cover; border:4px solid rgba(255,255,255,0.4); margin-bottom:20px; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:clamp(36px,5vw,64px); font-family:'DM Serif Display',serif; color:#fff; }
-  .layout-spotlight .staff-name { font-family:'DM Serif Display',serif; font-size:clamp(20px,2.4vw,34px); color:#fff; text-align:center; line-height:1.2; }
+  .layout-spotlight .staff-photo { width:clamp(100px,13vw,180px); height:clamp(100px,13vw,180px); border-radius:50%; object-fit:cover; border:4px solid rgba(255,255,255,0.4); margin-bottom:20px; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:clamp(36px,5vw,64px); font-family:'Oswald',Arial,sans-serif; color:#fff; }
+  .layout-spotlight .staff-name { font-family:'Oswald',Arial,sans-serif; font-size:clamp(20px,2.4vw,34px); color:#fff; text-align:center; line-height:1.2; }
   .layout-spotlight .staff-title { font-size:clamp(12px,1.1vw,16px); color:rgba(255,255,255,0.75); text-align:center; margin-top:6px; font-weight:400; }
   .layout-spotlight .bio-panel { flex:1; background:#fff; display:flex; flex-direction:column; justify-content:center; padding:6% 7%; color:#1A1A1A; }
   .layout-spotlight .fun-fact-label { font-size:clamp(11px,1vw,14px); font-weight:600; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px; opacity:0.5; margin-top:20px; }
   .layout-spotlight .fun-fact { font-size:clamp(15px,1.7vw,24px); line-height:1.5; font-weight:300; color:#3D4452; }
   .layout-spotlight .years-badge { display:inline-flex; align-items:center; gap:8px; margin-top:18px; font-size:clamp(12px,1vw,15px); font-weight:500; opacity:0.55; }
 
-  /* WEATHER */
-  .layout-weather { background:#0a1628; align-items:stretch; flex-direction:row; }
-  .weather-left { width:42%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6%; position:relative; border-right:1px solid rgba(255,255,255,0.08); }
-  .weather-icon { font-size:clamp(56px,10vw,120px); line-height:1; margin-bottom:16px; }
-  .weather-temp { font-family:'DM Serif Display',serif; font-size:clamp(52px,9vw,110px); line-height:1; color:#fff; letter-spacing:-3px; }
-  .weather-temp sup { font-size:0.4em; vertical-align:super; letter-spacing:0; opacity:0.7; }
-  .weather-desc { font-size:clamp(14px,1.8vw,24px); color:rgba(255,255,255,0.7); margin-top:8px; font-weight:300; text-align:center; }
-  .weather-location { font-size:clamp(11px,1vw,14px); color:rgba(255,255,255,0.4); letter-spacing:2px; text-transform:uppercase; margin-top:10px; font-weight:500; }
-  .weather-right { flex:1; display:flex; flex-direction:column; justify-content:center; padding:6% 7%; }
-  .weather-today { margin-bottom:24px; padding-bottom:24px; border-bottom:1px solid rgba(255,255,255,0.1); }
-  .weather-label { font-size:clamp(10px,1vw,13px); font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:8px; }
-  .weather-hilo { font-size:clamp(18px,2.4vw,34px); color:#fff; font-weight:300; }
-  .weather-hilo .hi { color:#f5a623; font-weight:500; }
-  .weather-hilo .lo { color:#7eb8f7; }
-  .forecast-row { display:flex; gap:0; margin-top:4px; }
-  .forecast-day { flex:1; display:flex; flex-direction:column; align-items:center; padding:14px 8px; border-radius:10px; background:rgba(255,255,255,0.05); margin:0 5px; }
-  .forecast-day:first-child { margin-left:0; }
-  .forecast-day:last-child { margin-right:0; }
-  .fc-name { font-size:clamp(10px,1vw,13px); font-weight:600; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:8px; }
-  .fc-icon { font-size:clamp(20px,3vw,36px); margin-bottom:8px; }
-  .fc-temps { font-size:clamp(12px,1.3vw,18px); color:#fff; font-weight:300; }
-  .fc-temps .hi { color:#f5a623; font-weight:500; }
-  .fc-temps .lo { color:#7eb8f7; }
+  .layout-weather { background:#fff; flex-direction:column; font-family:'Inter',Arial,sans-serif; overflow:hidden; }
+  .w-main { flex:1; display:flex; min-height:0; }
+  .w-left { width:calc(var(--u)*380); background:var(--blue); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--u)*6); flex-shrink:0; }
+  .w-left svg { width:calc(var(--u)*110); height:calc(var(--u)*110); display:block; }
+  .w-temp { font-family:'Oswald',Arial,sans-serif; font-weight:600; font-size:calc(var(--u)*140); line-height:1.05; color:#fff; }
+  .w-desc { font-size:calc(var(--u)*24); color:#fff; text-align:center; padding:0 calc(var(--u)*20); }
+  .w-loc { font-family:'Oswald',Arial,sans-serif; font-weight:500; font-size:calc(var(--u)*18); letter-spacing:.17em; color:var(--sky); text-transform:uppercase; margin-top:calc(var(--u)*10); }
+  .w-right { flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 calc(var(--u)*56); gap:calc(var(--u)*22); }
+  .w-hilo { font-family:'Oswald',Arial,sans-serif; font-weight:500; font-size:calc(var(--u)*52); line-height:1.1; color:var(--ink); margin-top:calc(var(--u)*10); }
+  .w-hilo .hi { color:var(--blue); } .w-hilo .sep { color:var(--sky); }
+  .w-rule { height:calc(var(--u)*2); background:var(--sky); }
+  .w-label { font-size:calc(var(--u)*14); letter-spacing:.14em; text-transform:uppercase; color:var(--ink); font-weight:600; }
+  .w-cards { display:flex; gap:calc(var(--u)*14); }
+  .w-card { flex:1; background:var(--tint); border-radius:calc(var(--u)*12); padding:calc(var(--u)*16) 0; display:flex; flex-direction:column; align-items:center; gap:calc(var(--u)*8); }
+  .w-card svg { width:calc(var(--u)*44); height:calc(var(--u)*44); display:block; }
+  .w-day { font-family:'Oswald',Arial,sans-serif; font-weight:500; font-size:calc(var(--u)*18); letter-spacing:.11em; color:var(--blue); text-transform:uppercase; }
+  .w-temps { font-size:calc(var(--u)*20); color:var(--ink); }
+  .w-temps b { font-weight:600; }
   /* IMAGE — full bleed graphic */
   .layout-image { align-items:stretch; }
   .layout-image .image-inner {
@@ -131,269 +145,364 @@ const CONTENT = {
   settings: { rotation_seconds: 15 },
   slides: [
 
-    // ── PHYSICAL THERAPY ──────────────────────────────────────────
+    // ── PT ────────────────────────────────────────
     {
-      id: "pt-1", dept: "pt", layout: "stat", active: true,
+      id: "pt-1",
+      dept: "pt",
+      layout: "stat",
+      active: true,
       tag: "Did You Know?",
-      stat: "600+", unit: "Muscles",
-      headline: "Your body is built to move.",
-      body: "You have over <strong>600 muscles</strong> in your body. Physical therapy helps retrain the ones that forget how to work together after injury, surgery, or long periods of inactivity."
+      stat: "206",
+      unit: "Bones in an adult skeleton",
+      headline: "Babies have more bones than adults.",
+      body: "A newborn has roughly 300 bones. Many of them fuse together as a child grows, which leaves <strong>206 bones</strong> in the adult skeleton."
     },
     {
-      id: "pt-2", dept: "pt", layout: "hero", active: true,
-      tag: "Fun Fact",
-      headline: "The average person takes between 3,000 and 9,000 steps a day.",
-      body: "Studies tracking real-world movement found enormous variation — from sedentary adults under 3,000 steps to highly active people over 10,000. The most active? Postal workers and farmers, who routinely top 15,000."
-    },
-    {
-      id: "pt-3", dept: "pt", layout: "tip", active: true,
-      tag: "Fun Fact",
-      headline: "Muscles have memory — but not in the way you might think.",
-      body: "The phrase <strong>\'muscle memory\'</strong> is actually a bit of a misnomer. The memory lives in the brain and nervous system, not the muscle itself. Repeated movements build stronger neural pathways, which is why skills like riding a bike feel automatic even years later."
-    },
-    {
-      id: "pt-4", dept: "pt", layout: "split", active: true,
-      tag: "History",
-      headline: "PT has been healing people since WWI.",
-      body: "Physical therapy was first widely used to rehabilitate soldiers returning from World War I — and it has been growing ever since. Today, PTs work in hospitals, schools, sports facilities, and homes around the world."
-    },
-    {
-      id: "pt-5", dept: "pt", layout: "hero", active: true,
+      id: "pt-2",
+      dept: "pt",
+      layout: "hero",
+      active: true,
       tag: "Science Fact",
-      headline: "Skeletal muscle is one of the few tissues that can repair itself.",
-      body: "Most muscle fibers cannot divide, but muscle tissue contains specialized stem cells called <strong>satellite cells</strong> that activate after injury. They fuse with damaged fibers and help rebuild them — one reason muscles can recover from strains and tears."
+      headline: "Muscles can only pull.",
+      body: "A muscle gets shorter when it contracts, and that is the only direction it can work. To move a joint back and forth, the body pairs muscles on opposite sides, such as the biceps and triceps in the upper arm."
     },
     {
-      id: "pt-6", dept: "pt", layout: "tip", active: true,
+      id: "pt-3",
+      dept: "pt",
+      layout: "tip",
+      active: true,
       tag: "Did You Know?",
-      headline: "The Achilles tendon is the strongest tendon in the body.",
-      body: "The Achilles tendon connects the calf muscles to the heel bone and can withstand forces of over <strong>1,000 pounds</strong> during running. Despite its strength, it is one of the most commonly injured tendons — partly because it handles such enormous repetitive loads."
-    },
-
-    // ── OCCUPATIONAL THERAPY ──────────────────────────────────────
-    {
-      id: "ot-1", dept: "ot", layout: "stat", active: true,
-      tag: "Did You Know?",
-      stat: "27", unit: "Bones in your hand",
-      headline: "Your hand is an engineering marvel.",
-      body: "Each hand contains <strong>27 bones, 29 joints,</strong> and over 30 muscles. Occupational therapy specializes in helping all of them work together for the everyday activities that matter most."
+      headline: "Tendons and ligaments do different jobs.",
+      body: "A <strong>tendon</strong> connects muscle to bone. A <strong>ligament</strong> connects bone to bone. Both are made mostly of collagen, the same protein found in skin."
     },
     {
-      id: "ot-2", dept: "ot", layout: "hero", active: true,
-      tag: "What Is OT?",
-      headline: "OT helps you get back to the things that matter most.",
-      body: "Cooking. Driving. Getting dressed. Playing with grandchildren. Occupational therapy is about returning to the activities that make your life yours."
-    },
-    {
-      id: "ot-3", dept: "ot", layout: "tip", active: true,
-      tag: "Did You Know?",
-      headline: "\"Occupation\" means more than work.",
-      body: "In occupational therapy, <strong>\"occupation\"</strong> refers to any activity that occupies a person\'s time and holds personal meaning — from brushing your teeth to playing chess to tending a garden. The field was built around the idea that meaningful activity is central to human health."
-    },
-    {
-      id: "ot-4", dept: "ot", layout: "split", active: true,
-      tag: "Did You Know?",
-      headline: "OT goes far beyond injury recovery.",
-      body: "Occupational therapy also supports people with <strong>stroke recovery, developmental delays, autism, chronic pain,</strong> and aging-related challenges — helping people of all ages live more independently."
-    },
-    {
-      id: "ot-5", dept: "ot", layout: "hero", active: true,
+      id: "pt-4",
+      dept: "pt",
+      layout: "split",
+      active: true,
       tag: "Fun Fact",
-      headline: "The human hand can detect textures as fine as 13 nanometers.",
-      body: "Research has shown that fingertips can feel surface features smaller than a single wavelength of visible light. This extraordinary sensitivity is made possible by specialized receptors called <strong>Meissner\'s corpuscles</strong>, concentrated heavily in the fingertips."
+      headline: "The gluteus maximus is the largest muscle in the body.",
+      body: "The muscle that forms most of the buttock is the biggest single muscle you have. It does much of the work when you climb stairs, stand up from a chair or run uphill."
     },
     {
-      id: "ot-6", dept: "ot", layout: "split", active: true,
-      tag: "History",
-      headline: "Occupational therapy was formally established in 1917.",
-      body: "The National Society for the Promotion of Occupational Therapy — now the American Occupational Therapy Association — was founded in <strong>1917</strong>. The field grew rapidly during both World Wars as therapists helped veterans relearn daily living skills and return to productive lives."
-    },
-
-    // ── SPEECH THERAPY ────────────────────────────────────────────
-    {
-      id: "sp-1", dept: "sp", layout: "stat", active: true,
+      id: "pt-5",
+      dept: "pt",
+      layout: "hero",
+      active: true,
       tag: "Did You Know?",
-      stat: "100+", unit: "Phonetic sounds",
-      headline: "The human voice is extraordinary.",
-      body: "The human voice can produce over <strong>100 different phonetic sounds</strong> across all the world\'s languages — and speech-language pathologists are experts in how all of them work."
+      headline: "Your body knows where your limbs are without looking.",
+      body: "Sensors in your muscles, tendons and joints constantly report their position to your brain. This sense is called <strong>proprioception</strong>, and it is why you can touch your nose with your eyes closed."
     },
     {
-      id: "sp-2", dept: "sp", layout: "hero", active: true,
-      tag: "What Is Speech Therapy?",
-      headline: "Speech therapy is about much more than how you speak.",
-      body: "Speech-language pathologists also treat <strong>swallowing difficulties, memory challenges, voice disorders,</strong> and communication after stroke or brain injury."
-    },
-    {
-      id: "sp-3", dept: "sp", layout: "tip", active: true,
+      id: "pt-6",
+      dept: "pt",
+      layout: "tip",
+      active: true,
       tag: "Science Fact",
-      headline: "The brain can rewire itself.",
-      body: "Scientists once believed the brain was fixed after childhood. We now know it remains capable of forming new connections throughout life — a property called <strong>neuroplasticity</strong>. It\'s one of the most remarkable discoveries in modern neuroscience."
+      headline: "Bone is living tissue that rebuilds itself.",
+      body: "Specialized cells are always breaking down old bone and building new bone in its place. This process continues throughout life, which is how bones repair themselves after a fracture."
     },
     {
-      id: "sp-4", dept: "sp", layout: "split", active: true,
-      tag: "By the Numbers",
-      headline: "1 in 12 children has a speech or language disorder.",
-      body: "Speech-language pathologists work with children and adults alike — helping kids develop communication skills and helping adults rebuild them after illness or injury."
-    },
-    {
-      id: "sp-5", dept: "sp", layout: "hero", active: true,
-      tag: "Fun Fact",
-      headline: "Humans are the only species capable of true speech.",
-      body: "While many animals communicate vocally, the human vocal tract is uniquely shaped to produce the enormous range of sounds that make spoken language possible. The descended larynx — a feature unique to humans — is key to this ability, though it also means we are the only mammals that can choke on food."
-    },
-    {
-      id: "sp-6", dept: "sp", layout: "tip", active: true,
+      id: "pt-7",
+      dept: "pt",
+      layout: "stat",
+      active: true,
       tag: "Did You Know?",
-      headline: "Swallowing is one of the most complex muscle movements the body makes.",
-      body: "A single swallow involves the <strong>coordinated action of over 30 muscles</strong> in the mouth, throat, and esophagus — all happening in under two seconds. Speech-language pathologists who specialize in swallowing disorders help patients relearn this intricate sequence."
+      stat: "40%",
+      unit: "Of body weight is skeletal muscle",
+      headline: "Muscle makes up a large share of your body.",
+      body: "In the average adult, skeletal muscle accounts for roughly <strong>40 percent</strong> of total body weight."
     },
 
-    // ── CARDIAC REHAB ─────────────────────────────────────────────
+    // ── OT ────────────────────────────────────────
     {
-      id: "cr-1", dept: "cr", layout: "stat", active: true,
+      id: "ot-1",
+      dept: "ot",
+      layout: "stat",
+      active: true,
       tag: "Did You Know?",
-      stat: "2.5B", unit: "Heartbeats in a lifetime",
-      headline: "The heart is the body\'s most tireless worker.",
-      body: "In a single hour, your heart pumps roughly <strong>70 gallons of blood</strong> through about 60,000 miles of blood vessels. Laid end to end, those vessels would circle the Earth more than twice."
+      stat: "27",
+      unit: "Bones in each hand",
+      headline: "A hand is built from a lot of small parts.",
+      body: "Each hand contains <strong>27 bones</strong>: 8 in the wrist, 5 in the palm and 14 in the fingers and thumb."
     },
     {
-      id: "cr-2", dept: "cr", layout: "hero", active: true,
-      tag: "Fun Fact",
-      headline: "Your heart beats about 100,000 times every single day.",
-      body: "That\'s roughly <strong>35 million beats a year</strong> — and over 2.5 billion in an average lifetime. The heart is the hardest-working muscle in the body, and unlike most muscles, it never gets to fully rest."
-    },
-    {
-      id: "cr-3", dept: "cr", layout: "tip", active: true,
-      tag: "What to Expect",
-      headline: "Cardiac rehab is about more than exercise.",
-      body: "A complete program includes <strong>supervised exercise, nutrition guidance, stress management,</strong> and medication education — a comprehensive approach to supporting the heart after a cardiac event."
-    },
-    {
-      id: "cr-4", dept: "cr", layout: "split", active: true,
-      tag: "Did You Know?",
-      headline: "Cardiac rehab has roots going back to the 1950s.",
-      body: "Before the 1950s, doctors prescribed bed rest for weeks after a heart attack. Researchers eventually discovered that carefully supervised movement led to better outcomes — and cardiac rehabilitation was born from that insight."
-    },
-    {
-      id: "cr-5", dept: "cr", layout: "hero", active: true,
+      id: "ot-2",
+      dept: "ot",
+      layout: "hero",
+      active: true,
       tag: "Science Fact",
-      headline: "The heart has its own electrical system.",
-      body: "Unlike any other muscle in the body, the heart generates its own electrical impulses through a built-in pacemaker called the <strong>sinoatrial node</strong>. This is why a heart can keep beating even when removed from the body — as long as it receives oxygen."
+      headline: "The muscles that bend your fingers are in your forearm.",
+      body: "There are no large muscles in the fingers themselves. The main muscles that curl your fingers sit between the elbow and the wrist, and they pull on long tendons that run through the hand."
     },
     {
-      id: "cr-6", dept: "cr", layout: "tip", active: true,
+      id: "ot-3",
+      dept: "ot",
+      layout: "tip",
+      active: true,
+      tag: "Did You Know?",
+      headline: "Fingertips are among the most touch-sensitive parts of the body.",
+      body: "Your fingertips are packed with nerve endings that detect pressure, vibration and texture. This is why you can feel a single hair resting on your fingertip."
+    },
+    {
+      id: "ot-4",
+      dept: "ot",
+      layout: "split",
+      active: true,
       tag: "Fun Fact",
-      headline: "The heart begins beating before the brain exists.",
-      body: "In a developing embryo, the primitive heart starts beating around <strong>3 weeks</strong> after conception — weeks before the brain or nervous system have formed. It is the first functional organ in the human body."
+      headline: "Fingerprints form before birth.",
+      body: "A baby's fingerprints develop in the womb during the second trimester and do not change for the rest of life. Even identical twins have different fingerprints."
+    },
+    {
+      id: "ot-5",
+      dept: "ot",
+      layout: "hero",
+      active: true,
+      tag: "Did You Know?",
+      headline: "The word occupation in occupational therapy means everyday activities.",
+      body: "In this field, an <strong>occupation</strong> is any activity that fills a person's time, such as cooking, dressing, driving, working or playing with grandchildren."
+    },
+    {
+      id: "ot-6",
+      dept: "ot",
+      layout: "tip",
+      active: true,
+      tag: "Fun Fact",
+      headline: "Fingernails grow faster than toenails.",
+      body: "Fingernails grow about <strong>3 millimeters a month</strong>, which is roughly twice as fast as toenails."
+    },
+    {
+      id: "ot-7",
+      dept: "ot",
+      layout: "stat",
+      active: true,
+      tag: "Did You Know?",
+      stat: "1 in 10",
+      unit: "People are left-handed",
+      headline: "Left-handers are a minority in every population.",
+      body: "About <strong>one in ten people</strong> is left-handed. Handedness appears to be influenced by genetics and starts to show before birth."
     },
 
-    // ── ORTHOPEDICS ───────────────────────────────────────────────
+    // ── SP ────────────────────────────────────────
     {
-      id: "or-1", dept: "or", layout: "stat", active: true,
+      id: "sp-1",
+      dept: "sp",
+      layout: "stat",
+      active: true,
       tag: "Did You Know?",
-      stat: "206", unit: "Bones in the adult body",
-      headline: "You\'re born with nearly 300 bones.",
-      body: "Babies are born with around <strong>270–300 bones</strong>, many of which gradually fuse together. By adulthood the skeleton settles at <strong>206 bones</strong> — a process that isn\'t fully complete until the mid-20s."
+      stat: "8",
+      unit: "Muscles make up the tongue",
+      headline: "The tongue is built from a group of muscles.",
+      body: "The tongue is made of <strong>eight muscles</strong> that work together. Four sit inside the tongue and four connect it to nearby bones, and together they allow it to curl, flatten and reach in nearly any direction."
     },
     {
-      id: "or-2", dept: "or", layout: "hero", active: true,
-      tag: "Did You Know?",
-      headline: "The knee is the largest and most complex joint in the body.",
-      body: "It is held together by <strong>four major ligaments, two menisci, and over a dozen tendons</strong>, yet it is essentially a hinge designed to handle forces several times your body weight with every step."
-    },
-    {
-      id: "or-3", dept: "or", layout: "tip", active: true,
+      id: "sp-2",
+      dept: "sp",
+      layout: "hero",
+      active: true,
       tag: "Science Fact",
-      headline: "Bone is alive — and always rebuilding.",
-      body: "Bone is <strong>living tissue</strong>, not the static structure most people imagine. Your skeleton completely replaces itself roughly every 10 years through a process called remodeling, where old bone is broken down and new bone is built in its place."
+      headline: "One bone in the body is not attached to any other bone.",
+      body: "The <strong>hyoid</strong> is a small U-shaped bone in the neck. It floats just below the jaw, held in place only by muscles and ligaments, and it supports the tongue."
     },
     {
-      id: "or-4", dept: "or", layout: "split", active: true,
+      id: "sp-3",
+      dept: "sp",
+      layout: "tip",
+      active: true,
       tag: "Did You Know?",
-      headline: "Cartilage has no blood supply.",
-      body: "Unlike most tissues in the body, cartilage contains no blood vessels. It gets its nutrients through a process called <strong>diffusion</strong> from the surrounding joint fluid — which is part of why joint injuries tend to heal more slowly than muscle injuries."
+      headline: "Your vocal folds vibrate hundreds of times a second.",
+      body: "When you speak, your vocal folds open and close roughly <strong>100 to 250 times every second</strong>. Pitch goes up as the folds vibrate faster."
     },
     {
-      id: "or-5", dept: "or", layout: "hero", active: true,
+      id: "sp-4",
+      dept: "sp",
+      layout: "split",
+      active: true,
       tag: "Fun Fact",
-      headline: "The femur is the longest and strongest bone in the body.",
-      body: "The thigh bone — or femur — makes up roughly a quarter of a person\'s total height and is strong enough to withstand forces of <strong>up to 30 times body weight</strong> during activities like running and jumping. It is also the most common site for bone fractures in older adults."
+      headline: "Babies start to babble around six months old.",
+      body: "At about six months, many babies begin repeating sounds such as <strong>ba-ba</strong> and <strong>da-da</strong>. It is one of the first steps toward spoken words."
     },
     {
-      id: "or-6", dept: "or", layout: "tip", active: true,
+      id: "sp-5",
+      dept: "sp",
+      layout: "stat",
+      active: true,
+      tag: "Amazing Fact",
+      stat: "7,000",
+      unit: "Languages spoken today",
+      headline: "People speak roughly 7,000 languages.",
+      body: "There are about <strong>7,000 languages</strong> in use around the world. A small number of them are spoken by billions of people, and many are spoken by only a few thousand."
+    },
+    {
+      id: "sp-6",
+      dept: "sp",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "In most people, language is handled mainly on the left side of the brain.",
+      body: "For the large majority of people, the main language centers sit in the left hemisphere. Two of them are named after the 19th-century physicians who described them, <strong>Broca</strong> and <strong>Wernicke</strong>."
+    },
+    {
+      id: "sp-7",
+      dept: "sp",
+      layout: "tip",
+      active: true,
       tag: "Did You Know?",
-      headline: "You are slightly taller in the morning than at night.",
-      body: "The <strong>intervertebral discs</strong> between your vertebrae act like sponges, absorbing fluid during rest and compressing under the weight of gravity throughout the day. Most people are about half an inch taller when they first wake up than when they go to bed."
+      headline: "Every swallow briefly closes your airway.",
+      body: "Swallowing is a fast, coordinated sequence. A small flap called the <strong>epiglottis</strong> folds over the windpipe so that food and drink go toward the stomach."
     },
 
-    // ── NURSES WEEK — expires end of day May 11, 2026 ───────────
+    // ── CR ────────────────────────────────────────
     {
-      id: "nurses-week-1", dept: "pt", layout: "split", active: true,
-      tag: "Nurses Week 2026",
-      headline: "The heart of healthcare.",
-      body: "Nurses are the constant presence in every patient's hardest moments — and the skilled, compassionate team at <strong>Citizens Health</strong> is no exception. Thank you for the care, the expertise, and the dedication you bring every single day.",
-      expires: "2026-05-12"
+      id: "cr-1",
+      dept: "cr",
+      layout: "stat",
+      active: true,
+      tag: "Amazing Fact",
+      stat: "100,000",
+      unit: "Heartbeats in a typical day",
+      headline: "Your heart beats about 100,000 times a day.",
+      body: "At an average resting rate, the heart beats roughly <strong>100,000 times every 24 hours</strong>, and it does this without any conscious effort."
     },
     {
-      id: "nurses-week-2", dept: "cr", layout: "hero", active: true,
-      tag: "Nurses Week 2026",
-      headline: "4 million strong — and counting.",
-      body: "Nursing is the largest healthcare profession in the United States, with over <strong>4 million registered nurses</strong> serving patients in hospitals, clinics, schools, and communities across the country. This week, we celebrate every one of them.",
-      expires: "2026-05-12"
+      id: "cr-2",
+      dept: "cr",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "The heart has its own pacemaker.",
+      body: "A small cluster of cells in the upper right chamber, called the <strong>sinoatrial node</strong>, sends out the electrical signal that starts each heartbeat."
+    },
+    {
+      id: "cr-3",
+      dept: "cr",
+      layout: "tip",
+      active: true,
+      tag: "Did You Know?",
+      headline: "The heart is about the size of your fist.",
+      body: "An adult heart is roughly the size of a clenched fist and weighs under a pound."
+    },
+    {
+      id: "cr-4",
+      dept: "cr",
+      layout: "split",
+      active: true,
+      tag: "Science Fact",
+      headline: "The left side of the heart has the thickest walls.",
+      body: "The left ventricle pumps blood out to the whole body, so its muscular wall is much thicker than the wall of the right ventricle, which only sends blood to the lungs."
+    },
+    {
+      id: "cr-5",
+      dept: "cr",
+      layout: "hero",
+      active: true,
+      tag: "Fun Fact",
+      headline: "Capillaries are so narrow that red blood cells line up single file.",
+      body: "The smallest blood vessels in the body are thinner than a hair. Red blood cells pass through many of them <strong>one at a time</strong>, which brings oxygen close to the surrounding tissue."
+    },
+    {
+      id: "cr-6",
+      dept: "cr",
+      layout: "tip",
+      active: true,
+      tag: "Did You Know?",
+      headline: "A strong heart pumps more with each beat.",
+      body: "Regular physical activity strengthens the heart muscle. Because a stronger heart moves more blood with each beat, it can often beat more slowly when the body is at rest."
+    },
+    {
+      id: "cr-7",
+      dept: "cr",
+      layout: "stat",
+      active: true,
+      tag: "Did You Know?",
+      stat: "4",
+      unit: "Chambers in the heart",
+      headline: "The heart works as two pumps side by side.",
+      body: "The right side sends blood to the lungs to pick up oxygen. The left side sends that oxygen-rich blood out to the body. Each side has an upper and a lower chamber, which makes <strong>four chambers</strong> in all."
     },
 
+    // ── OR ────────────────────────────────────────
     {
-      id: "graphic-concussion-1", dept: "gr", layout: "image", active: true,
-      src: "https://raw.githubusercontent.com/citizenshealth/rehab-display/main/Concussion_Screenings_TV.jpg",
-      alt: "Free Baseline Concussion Screenings",
-      caption: "",
-      expires: "2026-08-09"
+      id: "or-1",
+      dept: "or",
+      layout: "stat",
+      active: true,
+      tag: "Did You Know?",
+      stat: "52",
+      unit: "Bones in your two feet",
+      headline: "A quarter of your bones are in your feet.",
+      body: "Each foot has 26 bones, so the two feet together hold <strong>52 of the 206 bones</strong> in the body."
     },
     {
-      id: "graphic-sports-physicals-1", dept: "gr", layout: "image", active: true,
-      src: "https://raw.githubusercontent.com/citizenshealth/rehab-display/main/Sports_Physicals_TV_Screen.jpg",
-      alt: "Free Sports Physicals",
-      caption: "",
-      expires: "2026-08-09"
+      id: "or-2",
+      dept: "or",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "The femur is the longest bone in the body.",
+      body: "The thighbone is also one of the strongest bones you have. It reaches from the hip to the knee."
     },
     {
-      id: "graphic-concussion-2", dept: "gr", layout: "image", active: true,
-      src: "https://raw.githubusercontent.com/citizenshealth/rehab-display/main/Concussion_Screenings_TV.jpg",
-      alt: "Free Baseline Concussion Screenings",
-      caption: "",
-      expires: "2026-08-09"
+      id: "or-3",
+      dept: "or",
+      layout: "tip",
+      active: true,
+      tag: "Did You Know?",
+      headline: "The smallest bone in the body is in the ear.",
+      body: "The <strong>stapes</strong>, or stirrup, is about the size of a grain of rice. It passes sound vibrations from the eardrum into the inner ear."
     },
     {
-      id: "graphic-sports-physicals-2", dept: "gr", layout: "image", active: true,
-      src: "https://raw.githubusercontent.com/citizenshealth/rehab-display/main/Sports_Physicals_TV_Screen.jpg",
-      alt: "Free Sports Physicals",
-      caption: "",
-      expires: "2026-08-09"
+      id: "or-4",
+      dept: "or",
+      layout: "split",
+      active: true,
+      tag: "Fun Fact",
+      headline: "The kneecap sits inside a tendon.",
+      body: "The patella is the largest <strong>sesamoid bone</strong> in the body, which means it is embedded in a tendon. It acts like a pulley and helps the thigh muscles straighten the knee."
+    },
+    {
+      id: "or-5",
+      dept: "or",
+      layout: "hero",
+      active: true,
+      tag: "Fun Fact",
+      headline: "The funny bone is not a bone.",
+      body: "The tingle you feel when you bump your elbow comes from the <strong>ulnar nerve</strong>, which runs close to the surface at that spot."
+    },
+    {
+      id: "or-6",
+      dept: "or",
+      layout: "tip",
+      active: true,
+      tag: "Science Fact",
+      headline: "Bone marrow makes your blood cells.",
+      body: "Inside many of your bones is soft tissue called marrow. In adults, it is the place where red blood cells, white blood cells and platelets are produced."
+    },
+    {
+      id: "or-7",
+      dept: "or",
+      layout: "hero",
+      active: true,
+      tag: "Science Fact",
+      headline: "Bone heals by growing new bone.",
+      body: "Many tissues in the body repair themselves with scar tissue. Bone is different, because a healed fracture can end up as <strong>new bone</strong> in the same shape as the original."
     },
 
     // ── STAFF SPOTLIGHTS — add yours here ─────────────────────────
-    // Copy this block, fill in the fields, and set active: true
-    //
     // {
     //   id: "spotlight-1", dept: "pt", layout: "spotlight", active: false,
-    //   name: "Jane Doe, PT, DPT",
-    //   title: "Physical Therapist",
-    //   years: 6,
+    //   name: "Jane Doe, PT, DPT", title: "Physical Therapist", years: 6,
     //   bio: "Jane specializes in post-surgical rehab and sports injuries.",
-    //   fun_fact: "She ran her first half marathon last spring and is training for a full.",
-    //   photo: ""
+    //   fun_fact: "She ran her first half marathon last spring.", photo: ""
     // },
 
     // ── CUSTOM GRAPHICS — add yours here ──────────────────────────
-    // Upload images to an /images/ folder in your GitHub repo.
-    // Best size: 1920x1080px (16:9). JPG, PNG, or WebP all work.
-    // caption is optional — leave as "" to show the image alone.
-    //
+    // Use the full raw.githubusercontent.com URL for src.
+    // Add expires: "YYYY-MM-DD" to remove a graphic after a date.
     // {
     //   id: "graphic-1", dept: "pt", layout: "image", active: false,
-    //   src: "images/your-graphic.jpg",
-    //   alt: "Description of the image",
-    //   caption: ""
+    //   src: "https://raw.githubusercontent.com/citizenshealth/rehab-display/main/your-graphic.jpg",
+    //   alt: "Description of the image", caption: ""
     // },
 
   ]
@@ -415,7 +524,21 @@ const DEPT = {
 // =====================================================================
 const WEATHER_LAT = 39.3953;
 const WEATHER_LON = -101.0521;
-const WMO_ICON = { 0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',95:'⛈️',96:'⛈️',99:'⛈️' };
+const WMO_KIND = { 0:'sun',1:'sun',2:'partly',3:'cloud',45:'fog',48:'fog',51:'rain',53:'rain',55:'rain',56:'rain',57:'rain',61:'rain',63:'rain',65:'rain',66:'rain',67:'rain',71:'snow',73:'snow',75:'snow',77:'snow',80:'rain',81:'rain',82:'storm',85:'snow',86:'snow',95:'storm',96:'storm',99:'storm' };
+const CLOUD = '<circle cx="42" cy="70" r="22"/><circle cx="72" cy="58" r="28"/><rect x="30" y="70" width="64" height="22" rx="11"/>';
+const WX_ART = {
+  sun:    '<circle cx="60" cy="60" r="26"/><g stroke="currentColor" stroke-width="7" stroke-linecap="round"><line x1="60" y1="8" x2="60" y2="22"/><line x1="60" y1="98" x2="60" y2="112"/><line x1="8" y1="60" x2="22" y2="60"/><line x1="98" y1="60" x2="112" y2="60"/><line x1="23" y1="23" x2="33" y2="33"/><line x1="87" y1="87" x2="97" y2="97"/><line x1="23" y1="97" x2="33" y2="87"/><line x1="87" y1="33" x2="97" y2="23"/></g>',
+  partly: '<circle cx="38" cy="40" r="20"/><g transform="translate(12 12)">' + CLOUD + '</g>',
+  cloud:  '<g transform="translate(0 -4)">' + CLOUD + '</g>',
+  fog:    '<g stroke="currentColor" stroke-width="9" stroke-linecap="round"><line x1="22" y1="34" x2="98" y2="34"/><line x1="14" y1="58" x2="90" y2="58"/><line x1="22" y1="82" x2="98" y2="82"/></g>',
+  rain:   '<g transform="translate(0 -14)">' + CLOUD + '</g><g stroke="currentColor" stroke-width="7" stroke-linecap="round"><line x1="44" y1="88" x2="38" y2="104"/><line x1="64" y1="88" x2="58" y2="104"/><line x1="84" y1="88" x2="78" y2="104"/></g>',
+  snow:   '<g transform="translate(0 -14)">' + CLOUD + '</g><circle cx="44" cy="96" r="6"/><circle cx="64" cy="106" r="6"/><circle cx="84" cy="96" r="6"/>',
+  storm:  '<g transform="translate(0 -16)">' + CLOUD + '</g><polygon points="64,78 46,104 60,104 52,120 80,92 64,92 72,78"/>',
+};
+function wxIcon(code, color) {
+  const art = WX_ART[WMO_KIND[code]] || WX_ART.cloud;
+  return `<svg aria-hidden="true" viewBox="0 0 120 120" fill="${color}" style="color:${color}">${art}</svg>`;
+}
 const WMO_DESC = { 0:'Clear skies',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Foggy',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Showers',81:'Heavy showers',82:'Violent showers',95:'Thunderstorm',96:'Thunderstorm w/ hail',99:'Heavy thunderstorm' };
 const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
@@ -430,35 +553,29 @@ async function fetchWeather() {
 function buildWeatherSlide(data) {
   const el = document.createElement('div');
   el.className = 'slide layout-weather';
+  const foot = `<div class="a-stripe"></div><div class="a-foot"><div class="foot-name">Weather</div></div>`;
   if (!data) {
-    el.innerHTML = `<div class="weather-left"><div class="weather-icon">☁️</div><div class="weather-desc">Weather unavailable</div><div class="weather-location">Colby, KS</div></div><div class="weather-right"><div class="weather-label">Check back soon</div></div>`;
+    el.innerHTML = `<div class="w-main"><div class="w-left">${wxIcon(3, '#64c2dc')}<div class="w-desc">Weather unavailable</div><div class="w-loc">Colby, KS</div></div><div class="w-right"><div class="w-label">Check back soon</div></div></div>${foot}`;
     return el;
   }
   const cur = data.current, daily = data.daily;
   const temp = Math.round(cur.temperature_2m), code = cur.weathercode;
-  const icon = WMO_ICON[code]||'🌡️', desc = WMO_DESC[code]||'Current conditions';
+  const desc = WMO_DESC[code] || 'Current conditions';
   const hi0 = Math.round(daily.temperature_2m_max[0]), lo0 = Math.round(daily.temperature_2m_min[0]);
-  const forecast = [1,2,3].map(i => {
-    const d = new Date(daily.time[i]+'T12:00:00');
-    return { day:DAYS[d.getDay()], icon:WMO_ICON[daily.weathercode[i]]||'🌡️', hi:Math.round(daily.temperature_2m_max[i]), lo:Math.round(daily.temperature_2m_min[i]) };
-  });
+  const cards = [1, 2, 3].map(i => {
+    const d = new Date(daily.time[i] + 'T12:00:00');
+    return `<div class="w-card"><div class="w-day">${DAYS[d.getDay()]}</div>${wxIcon(daily.weathercode[i], '#075da6')}<div class="w-temps"><b>${Math.round(daily.temperature_2m_max[i])}°</b> / ${Math.round(daily.temperature_2m_min[i])}°</div></div>`;
+  }).join('');
   el.innerHTML = `
-    <div class="weather-left">
-      <div class="weather-icon">${icon}</div>
-      <div class="weather-temp">${temp}<sup>°F</sup></div>
-      <div class="weather-desc">${desc}</div>
-      <div class="weather-location">Colby, KS</div>
-    </div>
-    <div class="weather-right">
-      <div class="weather-today">
-        <div class="weather-label">Today</div>
-        <div class="weather-hilo"><span class="hi">High ${hi0}°</span> &nbsp;·&nbsp; <span class="lo">Low ${lo0}°</span></div>
+    <div class="w-main">
+      <div class="w-left">${wxIcon(code, '#64c2dc')}<div class="w-temp">${temp}°</div><div class="w-desc">${desc}</div><div class="w-loc">Colby, KS</div></div>
+      <div class="w-right">
+        <div><div class="pill">Today</div><div class="w-hilo">High <span class="hi">${hi0}°</span> <span class="sep">/</span> Low <span class="hi">${lo0}°</span></div></div>
+        <div class="w-rule"></div>
+        <div class="w-label">3-day forecast</div>
+        <div class="w-cards">${cards}</div>
       </div>
-      <div class="weather-label">3-Day Forecast</div>
-      <div class="forecast-row">
-        ${forecast.map(f=>`<div class="forecast-day"><div class="fc-name">${f.day}</div><div class="fc-icon">${f.icon}</div><div class="fc-temps"><span class="hi">${f.hi}°</span><span style="opacity:0.4"> / </span><span class="lo">${f.lo}°</span></div></div>`).join('')}
-      </div>
-    </div>`;
+    </div>${foot}`;
   return el;
 }
 
@@ -478,55 +595,91 @@ function buildSlide(s) {
   return el;
 }
 
+// Set LOGO_SRC to the full raw.githubusercontent.com URL of the Citizens Health logo (PNG with a transparent
+// background works best). While it is empty, the footer shows the name as text.
+const LOGO_SRC = "";
+function logo(variant) {
+  return LOGO_SRC
+    ? `<div class="logo"><img src="${LOGO_SRC}" alt="Citizens Health"></div>`
+    : `<div class="logo logo-${variant}">Citizens Health</div>`;
+}
+const U = n => `font-size:calc(var(--u)*${n})`;
+function pick(len, steps) { for (const [max, size] of steps) if (len <= max) return size; return steps[steps.length - 1][1]; }
+const plain = h => String(h).replace(/<[^>]*>/g, '');
+
+// Line art for the blue "B" slides. Choose one per slide with  art: "bone"  or let the department decide.
+const ART = {
+  bone:  { box: 'right:calc(var(--u)*-150);top:calc(var(--u)*30);width:calc(var(--u)*760);height:calc(var(--u)*434);transform:rotate(-24deg)', vb: '0 0 700 400',
+           svg: '<rect x="130" y="165" width="440" height="70"/><circle cx="120" cy="155" r="52"/><circle cx="120" cy="245" r="52"/><circle cx="580" cy="155" r="52"/><circle cx="580" cy="245" r="52"/>' },
+  heart: { box: 'right:calc(var(--u)*-20);top:calc(var(--u)*70);width:calc(var(--u)*460);height:calc(var(--u)*414)', vb: '0 0 200 180',
+           svg: '<path d="M100 170 C20 110 0 60 40 30 C70 8 100 30 100 50 C100 30 130 8 160 30 C200 60 180 110 100 170 Z"/>' },
+  drop:  { box: 'right:calc(var(--u)*40);top:calc(var(--u)*60);width:calc(var(--u)*400);height:calc(var(--u)*400)', vb: '0 0 200 200',
+           svg: '<path d="M100 10 C100 10 30 90 30 130 A70 70 0 0 0 170 130 C170 90 100 10 100 10 Z"/>' },
+  rings: { box: 'right:calc(var(--u)*-60);top:calc(var(--u)*40);width:calc(var(--u)*480);height:calc(var(--u)*480)', vb: '0 0 200 200',
+           svg: '<circle cx="100" cy="100" r="92" fill="none" stroke="#64c2dc" stroke-width="14"/><circle cx="100" cy="100" r="60" fill="none" stroke="#64c2dc" stroke-width="14"/><circle cx="100" cy="100" r="28"/>' },
+  waves: { box: 'right:calc(var(--u)*0);top:calc(var(--u)*50);width:calc(var(--u)*480);height:calc(var(--u)*480)', vb: '0 0 200 200',
+           svg: '<g fill="none" stroke="#64c2dc" stroke-width="14" stroke-linecap="round"><path d="M68.3 67.9 A50 50 0 0 1 68.3 132.1"/><path d="M98.9 42.1 A90 90 0 0 1 98.9 157.9"/><path d="M129.6 16.4 A130 130 0 0 1 129.6 183.6"/></g><circle cx="30" cy="100" r="16"/>' },
+  plus:  { box: 'right:calc(var(--u)*20);top:calc(var(--u)*50);width:calc(var(--u)*440);height:calc(var(--u)*440)', vb: '0 0 200 200',
+           svg: '<rect x="70" y="10" width="60" height="180" rx="8"/><rect x="10" y="70" width="180" height="60" rx="8"/>' },
+};
+const ART_BY_DEPT = {
+  pt:'bone', ot:'rings', sp:'waves', cr:'heart', or:'bone',
+  al:'rings', au:'waves', ca:'heart', co:'rings', di:'drop', en:'drop', et:'waves', gs:'plus', gy:'plus', mf:'heart',
+  ne:'drop', nr:'rings', on:'drop', op:'rings', pm:'waves', po:'bone', ps:'rings', pu:'waves', rh:'bone',
+  ur:'drop', va:'heart', sl:'rings', ss:'plus'
+};
+function artFor(s) {
+  const a = ART[s.art] || ART[ART_BY_DEPT[s.dept]] || ART.rings;
+  return `<div class="b-art" style="${a.box}"><svg aria-hidden="true" viewBox="${a.vb}"><g fill="#64c2dc" opacity="0.28">${a.svg}</g></svg></div>`;
+}
+
+// A: big number
 function buildStat(s, d) {
+  const numSize = Math.min(250, Math.floor(360 / ((plain(s.stat).length + 0.7 * (plain(s.stat).match(/%/g) || []).length) * 0.64)));
+  const headSize = pick(plain(s.headline).length, [[40, 46], [60, 40], [200, 34]]);
+  const bodySize = pick(plain(s.body).length, [[110, 22], [190, 20], [400, 18]]);
   return `
-    <div class="stat-panel" style="background:${d.color}">
-      <div class="dot-bg"></div>
-      <div class="stat-num">${s.stat}</div>
-      <div class="stat-unit">${s.unit}</div>
+    <div class="a-main">
+      <div class="a-stat"><div class="a-num" style="${U(numSize)}">${s.stat}</div><div class="a-unit">${s.unit}</div></div>
+      <div class="a-rule"></div>
+      <div class="a-text">
+        <div class="pill">${s.tag}</div>
+        <div class="a-head" style="${U(headSize)}">${s.headline}</div>
+        <div class="a-body" style="${U(bodySize)}">${s.body}</div>
+      </div>
     </div>
-    <div class="text-panel">
-      <span class="slide-tag" style="background:${d.light};color:${d.color}">${s.tag}</span>
-      <div class="slide-headline">${s.headline}</div>
-      <div class="slide-body">${s.body}</div>
-      <div class="dept-name" style="color:${d.color}">${d.name}</div>
-    </div>`;
+    <div class="a-stripe"></div>
+    <div class="a-foot"><div class="foot-name">${d.name}</div>${logo('light')}</div>`;
 }
 
+// B: blue ground with line art
 function buildHero(s, d) {
+  const headSize = pick(plain(s.headline).length, [[44, 56], [66, 46], [200, 38]]);
+  const bodySize = pick(plain(s.body).length, [[110, 23], [190, 21], [400, 19]]);
   return `
-    <div class="hero-inner" style="background:${d.color}">
-      <div class="dot-bg"></div>
-      <span class="slide-tag">${s.tag}</span>
-      <div class="slide-headline">${s.headline}</div>
-      <div class="slide-body">${s.body}</div>
-      <div class="dept-name">${d.name}</div>
-    </div>`;
-}
-
-function buildTip(s, d) {
-  return `
-    <div class="tip-bar" style="background:${d.color}"></div>
-    <div class="tip-content" style="background:${d.light}">
-      <span class="slide-tag" style="background:rgba(255,255,255,0.6);color:${d.color}">${s.tag}</span>
-      <div class="slide-headline" style="color:#1A1A1A">${s.headline}</div>
-      <div class="slide-body">${s.body}</div>
-      <div class="dept-name" style="color:${d.color}">${d.name}</div>
-    </div>`;
-}
-
-function buildSplit(s, d) {
-  return `
-    <div class="split-left" style="background:${d.color}">
-      <div class="dot-bg"></div>
-      <span class="slide-tag" style="background:rgba(255,255,255,0.18);color:#fff">${s.tag}</span>
-      <div class="slide-headline" style="color:#fff">${s.headline}</div>
+    ${artFor(s)}
+    <div class="b-text">
+      <div class="b-pill">${s.tag}</div>
+      <div class="b-head" style="${U(headSize)}">${s.headline}</div>
+      <div class="b-body" style="${U(bodySize)}">${s.body}</div>
     </div>
-    <div class="split-right">
-      <div class="slide-body">${s.body}</div>
-      <div class="dept-name" style="color:${d.color}">${d.name}</div>
-    </div>`;
+    <div class="b-foot"><div class="foot-name">${d.name}</div>${logo('light')}</div>`;
 }
+
+// C: type only (used for both "tip" and "split" slides)
+function buildTypeOnly(s, d) {
+  const headSize = pick(plain(s.headline).length, [[30, 84], [48, 70], [66, 58], [200, 46]]);
+  const bodySize = pick(plain(s.body).length, [[110, 26], [190, 23], [400, 20]]);
+  return `
+    <div class="c-top"><i></i><div class="foot-name">${d.name}</div></div>
+    <div class="c-mid">
+      <div class="c-head" style="${U(headSize)}">${s.headline}</div>
+      <div class="c-body" style="${U(bodySize)}">${s.body}</div>
+    </div>
+    <div class="c-bot"><div class="c-tag">${s.tag}</div>${logo('dark')}</div>`;
+}
+function buildTip(s, d)   { return buildTypeOnly(s, d); }
+function buildSplit(s, d) { return buildTypeOnly(s, d); }
 
 function buildSpotlight(s, d) {
   const initials = (s.name||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
